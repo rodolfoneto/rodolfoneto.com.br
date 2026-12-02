@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-});
-
 export const metadata: Metadata = {
-  title: "Silence is Golden",
-  description: "Silence is Golden",
+  title: "rodolfoneto.com.br",
+  description: "Rodolfo Neto — Software Engineer",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07060a",
+  themeColor: "#2c2c2c",
 };
 
 export default function RootLayout({
@@ -24,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="en" className="h-full antialiased">
+      <body className="h-full">{children}</body>
     </html>
   );
 }
