@@ -1,65 +1,63 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+
+// Deterministic pseudo-random so the dust is identical on every render.
+function rand(seed: number) {
+  const x = Math.sin(seed * 9301.17 + 49297.31) * 233280;
+  return x - Math.floor(x);
+}
+
+const dust = Array.from({ length: 48 }, (_, i) => ({
+  left: rand(i + 1) * 100,
+  size: 1 + rand(i + 101) * 2.6,
+  duration: 14 + rand(i + 201) * 18,
+  delay: -rand(i + 301) * 30,
+  drift: (rand(i + 401) - 0.5) * 120,
+  opacity: 0.25 + rand(i + 501) * 0.6,
+}));
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="stage">
+      <div className="glow" aria-hidden />
+      <div className="rays" aria-hidden />
+
+      <div className="dust" aria-hidden>
+        {dust.map((d, i) => (
+          <span
+            key={i}
+            style={
+              {
+                left: `${d.left}%`,
+                width: `${d.size}px`,
+                height: `${d.size}px`,
+                animationDuration: `${d.duration}s`,
+                animationDelay: `${d.delay}s`,
+                "--drift": `${d.drift}px`,
+                "--o": d.opacity,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      <h1 className="motto">
+        <span className="ornament" aria-hidden>
+          <i />
+          <b />
+          <i />
+        </span>
+        <span className="silence">Silence</span>
+        <span className="is">is</span>
+        <span className="golden">Golden</span>
+        <span className="ornament ornament--bottom" aria-hidden>
+          <i />
+          <b />
+          <i />
+        </span>
+      </h1>
+
+      <div className="grain" aria-hidden />
+      <div className="vignette" aria-hidden />
+    </main>
   );
 }
